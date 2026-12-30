@@ -1,0 +1,209 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user account profile stored exclusively for the owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the account owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name returned by Google authentication."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 120,
+          "description": "Verified account email (PII restricted to owner)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of first registration."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": ["ownerId", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "CareerCore": {
+      "title": "CareerCore",
+      "description": "Core state and metadata of a user's saved football career.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "clubName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "seasonLabel": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 16
+        },
+        "currentDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 16,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "overall": {
+          "type": "number"
+        },
+        "position": {
+          "type": "string",
+          "enum": ["GR", "DC", "LD", "LE", "MD", "MC", "MO", "ED", "EE", "PL"]
+        },
+        "schemaVersion": {
+          "type": "number"
+        },
+        "seed": {
+          "type": "number"
+        },
+        "rngState": {
+          "type": "number"
+        },
+        "seasonStartYear": {
+          "type": "number"
+        },
+        "weekNumber": {
+          "type": "number"
+        },
+        "totalDaysSimulated": {
+          "type": "number"
+        },
+        "transferWindow": {
+          "type": "string",
+          "enum": ["Verão", "Inverno", "Fechado"]
+        },
+        "muted": {
+          "type": "boolean"
+        },
+        "player": {
+          "type": "object"
+        },
+        "agents": {
+          "type": "array"
+        },
+        "standings": {
+          "type": "object"
+        },
+        "pendingDecisions": {
+          "type": "array"
+        },
+        "offers": {
+          "type": "array"
+        },
+        "transferHistory": {
+          "type": "array"
+        },
+        "news": {
+          "type": "array"
+        },
+        "seasonArchives": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "playerName",
+        "clubName",
+        "seasonLabel",
+        "currentDate",
+        "overall",
+        "position",
+        "schemaVersion",
+        "seed",
+        "rngState",
+        "seasonStartYear",
+        "weekNumber",
+        "totalDaysSimulated",
+        "transferWindow",
+        "muted",
+        "player",
+        "agents",
+        "standings",
+        "pendingDecisions",
+        "offers",
+        "transferHistory",
+        "news",
+        "seasonArchives",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorldDataChunk": {
+      "title": "WorldDataChunk",
+      "description": "Compact native Firestore document storing clubs or fixtures arrays for a saved career.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chunkType": {
+          "type": "string",
+          "enum": ["clubs", "fixtures"]
+        },
+        "items": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "chunkType", "items", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile containing PII isolated strictly to the owner."
+    },
+    "/users/{userId}/careers/{careerId}": {
+      "schema": { "$ref": "#/entities/CareerCore" },
+      "description": "Saved football career core state and metadata owned exclusively by userId."
+    },
+    "/users/{userId}/careers/{careerId}/worldData/{chunkId}": {
+      "schema": { "$ref": "#/entities/WorldDataChunk" },
+      "description": "Subcollection storing clubs and fixtures arrays for the career to keep documents compact."
+    }
+  }
+}

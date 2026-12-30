@@ -1,0 +1,6 @@
+{
+  "name": "Real Football Career",
+  "description": "Simulador realista de carreira de futebolista profissional num mundo de futebol autónomo e imprevisível.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
